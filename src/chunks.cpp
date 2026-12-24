@@ -3,6 +3,7 @@
 Engine::Chunks::Chunks() {
    noise.SetNoiseType(FastNoiseLite::NoiseType_Perlin);
    noise.SetSeed(mt());
+   noise.SetFrequency(0.02f);
    noise.SetFractalOctaves(4); 
 
    spdlog::info("Chunks System initialized successfully");
@@ -79,7 +80,7 @@ void Engine::Chunks::GenChunks(Shader shader)
 
 void Engine::Chunks::createChunk(int xt, int zt)
 {
-    for(int y = -16; y < 16; y++) {
+    for(int y = minTerrainY; y < maxTerrainY; y++) {
         for(int z = zt * chunkSize; z < (zt + 1) * chunkSize; z++) {
             for(int x = xt * chunkSize; x < (xt + 1) * chunkSize; x++) {
                 if(getBlock(x,y,z) != BlockState::AIR) {
@@ -92,14 +93,26 @@ void Engine::Chunks::createChunk(int xt, int zt)
     }
 }
 
+int Engine::Chunks::getTerrainHeight(int x, int z)
+{
+    constexpr float baseHeight = 4.0f;
+    constexpr float hillAmplitude = 8.0f;
+    return static_cast<int>(std::floor(baseHeight + noise.GetNoise(static_cast<float>(x), static_cast<float>(z)) * hillAmplitude));
+}
+
 Engine::Chunks::BlockState Engine::Chunks::getBlock(int x, int y, int z)
 {
-    if (y > 15)
+    if (y < minTerrainY)
+    {
+        return BlockState::STONE;
+    }
+
+    if (y >= maxTerrainY)
     {
         return BlockState::AIR;
     }
 
-    if (noise.GetNoise((float)x, (float)y, (float)z) > 0.0f)
+    if (y <= getTerrainHeight(x, z))
     {
         return BlockState::STONE;
     }

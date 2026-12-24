@@ -85,6 +85,7 @@ namespace Engine {
        private:
 
        void createChunk(int xt, int zt);
+       int getTerrainHeight(int x, int z);
 
        std::vector<glm::vec3> chunkCubes;
        glm::vec3 playerPos = Camera::getCameraPos();
@@ -102,6 +103,8 @@ namespace Engine {
        float offset = 1.0f;
        uint64_t chunkId = 0;
        const int chunkSize = 16;
+       static constexpr int minTerrainY = -16;
+       static constexpr int maxTerrainY = 16;
 
        enum class BlockState {
         AIR,
