@@ -18,7 +18,7 @@ namespace Engine {
             void createWindow();
             void setProperties();
             void loop(Render render, VertexBuffer &vb, IndexBuffer &ib, Shader &shader, Chunks &chunks);
-            static void framebuffer_size_callback(GLFWwindow* window, int width, int height);  
+            static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
         private:
             GLFWwindow* window;
 

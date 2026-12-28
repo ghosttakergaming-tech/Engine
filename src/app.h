@@ -15,6 +15,6 @@ namespace Engine {
     class App {
         public:
             void run(std::string filepath, int height, int width, std::string name);
-            void loadTexture(const char* filepath); 
+            void loadTexture(const char* filepath);
     };
 }

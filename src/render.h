@@ -19,6 +19,6 @@ namespace Engine {
 
     class Render {
         public:
-            void draw(int height, int width, glm::mat4 camera,VertexBuffer &vb, IndexBuffer &ib, Shader &shader, Chunks &chunks);
+            void draw(int height, int width, glm::mat4 camera, VertexBuffer &vb, IndexBuffer &ib, Shader &shader, Chunks &chunks);
     };
 }

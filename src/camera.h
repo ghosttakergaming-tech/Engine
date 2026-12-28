@@ -26,7 +26,7 @@ namespace Engine {
             glm::vec3 getCameraFront();
 
             void setCameraPos(glm::vec3 cameraPos);
-            void setCameraFront(glm::vec3 cameraPos);
+            void setCameraFront(glm::vec3 cameraFront);
             static void mouse_callback(GLFWwindow* window, double xpos, double ypos);
         private:
             inline static glm::vec3 cameraPos   = glm::vec3(0.0f, 20.0f,  0.0f);

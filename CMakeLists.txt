@@ -44,7 +44,7 @@ target_link_libraries(EngineCore
 
 add_executable(Engine src/main.cpp src/app.cpp)
 
-target_compile_definitions(Engine PRIVATE SHADER_FILE="${CMAKE_SOURCE_DIR}/src/shaders/shader.shader")
+target_compile_definitions(Engine PRIVATE SHADER_FILE="${CMAKE_SOURCE_DIR}/src/shaders/voxel.shader")
 
 target_link_libraries(Engine
     PRIVATE

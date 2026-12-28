@@ -10,6 +10,7 @@
 #include <vector>
 #include <memory>
 #include <random>
+#include <unordered_map>
 
 #include "render.h"
 #include "vertexbuffer.h"
@@ -84,6 +85,11 @@ namespace Engine {
        };
        private:
 
+       struct ChunkData {
+        std::unique_ptr<VertexBuffer> vertexBuffer;
+        int cubeCount;
+       };
+
        void createChunk(int xt, int zt);
        int getTerrainHeight(int x, int z);
 
@@ -93,7 +99,7 @@ namespace Engine {
        VertexArray instanceArray{};
        std::mt19937 mt{ std::random_device{}()};
 
-       std::unordered_map<uint64_t, std::pair<std::unique_ptr<VertexBuffer>, int>> chunkMap;
+       std::unordered_map<uint64_t, ChunkData> chunkMap;
        int playerChunkX = std::floor(playerPos.x / chunkSize);
        int playerChunkZ = std::floor(playerPos.z / chunkSize);
 

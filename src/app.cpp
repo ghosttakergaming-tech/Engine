@@ -3,6 +3,8 @@
 #define STRINGIZE_DETAIL(x) #x
 #define STRINGIZE(x) STRINGIZE_DETAIL(x)
 
+namespace Engine {
+
 static const char* GetCompilerVersion()
 {
 #if defined(_MSC_VER)
@@ -16,10 +18,9 @@ static const char* GetCompilerVersion()
 #endif
 }
 
-void Engine::App::run(std::string filepath, int height, int width, std::string name)
+void App::run(std::string filepath, int height, int width, std::string name)
 {
-    if (!glfwInit())
-    {
+    if (!glfwInit()) {
         spdlog::error("Failed to initialize GLFW");
         return;
     }
@@ -30,8 +31,7 @@ void Engine::App::run(std::string filepath, int height, int width, std::string n
     window.setProperties();
     window.createWindow();
 
-    if (!glewInit())
-    {
+    if (!glewInit()) {
         spdlog::error("Failed to initialize GLEW");
         return;
     }
@@ -59,12 +59,11 @@ void Engine::App::run(std::string filepath, int height, int width, std::string n
     vertexArray.Bind();
     vertexArray.LinkAttrib(0, 8 * sizeof(GL_FLOAT), 0);
     vertexArray.Bind();
-    vertexArray.LinkAttrib(1, 8 * sizeof(GL_FLOAT), (3 * sizeof(GL_FLOAT)));
+    vertexArray.LinkAttrib(1, 8 * sizeof(GL_FLOAT), 3 * sizeof(GL_FLOAT));
     vertexArray.Bind();
-    vertexArray.LinkAttrib(2, 8 * sizeof(GL_FLOAT), (6 * sizeof(GL_FLOAT)));
+    vertexArray.LinkAttrib(2, 8 * sizeof(GL_FLOAT), 6 * sizeof(GL_FLOAT));
 
     Shader shader{filepath};
-
     shader.ParseShaders();
     shader.CompileShaders();
 
@@ -72,7 +71,7 @@ void Engine::App::run(std::string filepath, int height, int width, std::string n
     window.loop(render, vertexbuffer, indexbuffer, shader, chunks);
 }
 
-void Engine::App::loadTexture(const char *filepath)
+void App::loadTexture(const char *filepath)
 {
     unsigned int texture;
     glGenTextures(1, &texture);
@@ -85,27 +84,19 @@ void Engine::App::loadTexture(const char *filepath)
 
     int texWidth, texHeight, nrChannels;
     unsigned char *data = stbi_load(filepath, &texWidth, &texHeight, &nrChannels, 0);
-    if (data)
-    {
+    if (data) {
         GLenum format = GL_RGB;
         const char *formatName = "RGB";
-        if (nrChannels == 1)
-        {
+        if (nrChannels == 1) {
             format = GL_RED;
             formatName = "RED";
-        }
-        else if (nrChannels == 3)
-        {
+        } else if (nrChannels == 3) {
             format = GL_RGB;
             formatName = "RGB";
-        }
-        else if (nrChannels == 4)
-        {
+        } else if (nrChannels == 4) {
             format = GL_RGBA;
             formatName = "RGBA";
-        }
-        else
-        {
+        } else {
             spdlog::warn("Texture '{}' has {} channels; using RGB format", filepath, nrChannels);
         }
 
@@ -113,12 +104,12 @@ void Engine::App::loadTexture(const char *filepath)
                      filepath, texture, texWidth, texHeight, nrChannels, formatName);
         glTexImage2D(GL_TEXTURE_2D, 0, format, texWidth, texHeight, 0, format, GL_UNSIGNED_BYTE, data);
         glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-    {
+    } else {
         spdlog::error("Failed to load texture '{}'", filepath);
     }
     stbi_image_free(data);
 
     glBindTexture(GL_TEXTURE_2D, texture);
+}
+
 }
