@@ -1,6 +1,6 @@
 #pragma once
 
-#include "include/spdlog/spdlog.h"
+#include <spdlog/spdlog.h>
 
 #include "shader.h"
 #include "indexbuffer.h"

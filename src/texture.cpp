@@ -1,7 +1,7 @@
 #include "texture.h"
 
-#include "include/GL/glew.h"
-#include "include/spdlog/spdlog.h"
+#include <GL/glew.h>
+#include <spdlog/spdlog.h>
 #include "stb_image.h"
 
 #define STB_IMAGE_IMPLEMENTATION

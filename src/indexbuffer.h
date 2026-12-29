@@ -1,5 +1,5 @@
 #pragma once
-#include "include/spdlog/spdlog.h"
+#include <spdlog/spdlog.h>
 
 namespace Engine {
     class IndexBuffer {

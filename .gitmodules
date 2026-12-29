@@ -1,0 +1,21 @@
+[submodule "src/include/box3d"]
+	path = src/include/box3d
+	url = https://github.com/erincatto/box3d.git
+[submodule "src/include/tinyobjloader"]
+	path = src/include/tinyobjloader
+	url = https://github.com/tinyobjloader/tinyobjloader.git
+[submodule "src/include/glm"]
+	path = src/include/glm
+	url = https://github.com/g-truc/glm.git
+[submodule "src/include/spdlog"]
+	path = src/include/spdlog
+	url = https://github.com/gabime/spdlog.git
+[submodule "src/include/glfw"]
+	path = src/include/glfw
+	url = https://github.com/glfw/glfw.git
+[submodule "src/include/FastNoiseLite"]
+	path = src/include/FastNoiseLite
+	url = https://github.com/Auburn/FastNoiseLite.git
+[submodule "src/include/stb"]
+	path = src/include/stb
+	url = https://github.com/nothings/stb.git

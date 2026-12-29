@@ -5,7 +5,7 @@
 #include "indexbuffer.h"
 #include "shader.h"
 #include "render.h"
-#include "include/glfw3.h"
+#include <GLFW/glfw3.h>
 #include "camera.h"
 #include "chunks.h"
 

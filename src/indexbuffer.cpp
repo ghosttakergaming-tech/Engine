@@ -1,5 +1,5 @@
 #include "indexbuffer.h"
-#include "include/GL/glew.h"
+#include <GL/glew.h>
 
 namespace Engine {
 

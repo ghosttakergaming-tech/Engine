@@ -35,6 +35,11 @@ target_include_directories(EngineCore
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>
         $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include>
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/FastNoiseLite/Cpp>
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/glfw/include>
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/glm>
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/spdlog/include>
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/stb>
 )
 
 target_link_libraries(EngineCore

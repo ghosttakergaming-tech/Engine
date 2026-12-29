@@ -17,10 +17,11 @@ A real-time 3D voxel engine built with C++, OpenGL, and CMake. Generates infinit
 
 ## Requirements
 
-- CMake 3.10+
+- CMake 3.15+
 - C++17 compiler
 - OpenGL 4.6 compatible GPU
-- All dependencies (GLFW, GLEW, GLM, FastNoiseLite, stb_image) bundled in `src/include/`
+- GLFW and GLEW development packages
+- Git submodules for box3d, tinyobjloader, GLFW, GLM, spdlog, FastNoiseLite, and stb
 
 ---
 
@@ -28,6 +29,7 @@ A real-time 3D voxel engine built with C++, OpenGL, and CMake. Generates infinit
 
 ```bash
 cd /home/lames/Documents/Engine
+git submodule update --init --recursive
 mkdir -p build && cd build
 cmake ..
 make

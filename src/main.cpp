@@ -1,6 +1,6 @@
 #include "app.h"
 
-#include "include/spdlog/spdlog.h"
+#include <spdlog/spdlog.h>
 
 using namespace Engine;
 

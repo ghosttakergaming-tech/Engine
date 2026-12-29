@@ -1,5 +1,5 @@
 #include "shader.h"
-#include "include/GL/glew.h"
+#include <GL/glew.h>
 #include <sstream>
 #include <fstream>
 #include <iostream>

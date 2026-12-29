@@ -1,7 +1,7 @@
 #pragma once
 
 #include "vertexbuffer.h"
-#include "include/GL/glew.h"
+#include <GL/glew.h>
 
 namespace Engine {
     class VertexArray {
