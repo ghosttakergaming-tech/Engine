@@ -11,6 +11,7 @@
 #include <memory>
 #include <random>
 #include <unordered_map>
+#include <thread>
 
 #include "render.h"
 #include "vertexbuffer.h"

@@ -37,7 +37,8 @@ void Chunks::GenChunks(Shader shader)
 
                 if (chunkMap.find(chunkId) == chunkMap.end()) {
                     chunkCubes.clear();
-                    createChunk(xt, zt);
+                    std::thread worker(&Chunks::createChunk, this, xt, zt);
+                    worker.join();
                     chunkMap.emplace(chunkId, ChunkData{
                         std::make_unique<VertexBuffer>(chunkCubes.data(), chunkCubes.size() * sizeof(glm::vec3)),
                         static_cast<int>(chunkCubes.size())
