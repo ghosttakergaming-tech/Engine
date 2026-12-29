@@ -1,7 +1,5 @@
 #include "app.h"
 
-#define STB_IMAGE_IMPLEMENTATION
-#include "stb_image.h"
 #include "include/spdlog/spdlog.h"
 
 using namespace Engine;

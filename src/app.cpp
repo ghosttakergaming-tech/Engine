@@ -53,7 +53,8 @@ void App::run(std::string filepath, int height, int width, std::string name)
     VertexBuffer vertexbuffer{chunks.cubeGeometry, sizeof(chunks.cubeGeometry)};
     IndexBuffer indexbuffer{chunks.cubeConnectivity, sizeof(chunks.cubeConnectivity)};
 
-    loadTexture("/home/lames/Documents/Engine/assets/dirt.png");
+    Texture texture{};
+    texture.loadTexture("/home/lames/Documents/Engine/assets/dirt.png");
 
     VertexArray vertexArray{};
     vertexArray.Bind();
@@ -69,47 +70,6 @@ void App::run(std::string filepath, int height, int width, std::string name)
 
     Render render;
     window.loop(render, vertexbuffer, indexbuffer, shader, chunks);
-}
-
-void App::loadTexture(const char *filepath)
-{
-    unsigned int texture;
-    glGenTextures(1, &texture);
-    glBindTexture(GL_TEXTURE_2D, texture);
-
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-    int texWidth, texHeight, nrChannels;
-    unsigned char *data = stbi_load(filepath, &texWidth, &texHeight, &nrChannels, 0);
-    if (data) {
-        GLenum format = GL_RGB;
-        const char *formatName = "RGB";
-        if (nrChannels == 1) {
-            format = GL_RED;
-            formatName = "RED";
-        } else if (nrChannels == 3) {
-            format = GL_RGB;
-            formatName = "RGB";
-        } else if (nrChannels == 4) {
-            format = GL_RGBA;
-            formatName = "RGBA";
-        } else {
-            spdlog::warn("Texture '{}' has {} channels; using RGB format", filepath, nrChannels);
-        }
-
-        spdlog::info("Loaded texture '{}' [id={}, {}x{}, channels={}, format={}]",
-                     filepath, texture, texWidth, texHeight, nrChannels, formatName);
-        glTexImage2D(GL_TEXTURE_2D, 0, format, texWidth, texHeight, 0, format, GL_UNSIGNED_BYTE, data);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    } else {
-        spdlog::error("Failed to load texture '{}'", filepath);
-    }
-    stbi_image_free(data);
-
-    glBindTexture(GL_TEXTURE_2D, texture);
 }
 
 }

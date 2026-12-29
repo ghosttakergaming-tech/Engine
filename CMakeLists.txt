@@ -25,6 +25,7 @@ set(ENGINE_SOURCES
     src/window.cpp
     src/camera.cpp
     src/chunks.cpp
+    src/texture.cpp
 )
 
 add_library(EngineCore STATIC ${ENGINE_SOURCES})
