@@ -21,7 +21,7 @@ A real-time 3D voxel engine built with C++, OpenGL, and CMake. Generates infinit
 - C++17 compiler
 - OpenGL 4.6 compatible GPU
 - GLFW and GLEW development packages
-- Git submodules for box3d, tinyobjloader, GLFW, GLM, spdlog, FastNoiseLite, and stb
+- Git submodules for box3d, tinyobjloader, GLFW, GLM, spdlog, FastNoiseLite, stb, and Dear ImGui
 
 ---
 
@@ -43,6 +43,7 @@ make
 - **WASD** - Move
 - **Mouse** - Look around
 - **ESC** - Release cursor
+- **F1** - Toggle the debug menu
 
 ---
 
@@ -71,7 +72,7 @@ src/
 ├── vertexarray.cpp/h
 ├── indexbuffer.cpp/h
 ├── shaders/
-│   └── shader.shader
+│   └── voxel.h
 └── include/            # Dependencies & textures
 ```
 

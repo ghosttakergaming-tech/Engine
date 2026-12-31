@@ -18,7 +18,7 @@ static const char* GetCompilerVersion()
 #endif
 }
 
-void App::run(std::string filepath, int height, int width, std::string name)
+void App::run(int height, int width, std::string name)
 {
     if (!glfwInit()) {
         spdlog::error("Failed to initialize GLFW");
@@ -64,8 +64,7 @@ void App::run(std::string filepath, int height, int width, std::string name)
     vertexArray.Bind();
     vertexArray.LinkAttrib(2, 8 * sizeof(GL_FLOAT), 6 * sizeof(GL_FLOAT));
 
-    Shader shader{filepath};
-    shader.ParseShaders();
+    Shader shader{};
     shader.CompileShaders();
 
     Render render;

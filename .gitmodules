@@ -19,3 +19,6 @@
 [submodule "src/include/stb"]
 	path = src/include/stb
 	url = https://github.com/nothings/stb.git
+[submodule "src/include/imgui"]
+	path = src/include/imgui
+	url = https://github.com/ocornut/imgui.git

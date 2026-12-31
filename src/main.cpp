@@ -9,7 +9,7 @@ int main() {
 
     App app{};
 
-    app.run(SHADER_FILE, 1280, 720, "Engine");
+    app.run(1280, 720, "Engine");
 
     spdlog::info("Shutting down...");
 

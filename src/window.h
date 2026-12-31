@@ -8,6 +8,7 @@
 #include <GLFW/glfw3.h>
 #include "camera.h"
 #include "chunks.h"
+#include "debug_menu.h"
 
 namespace Engine {
     class Window {
@@ -32,5 +33,10 @@ namespace Engine {
             void processInput(GLFWwindow *window);
 
             Engine::Camera camera;
+            DebugMenu debugMenu;
+            bool debugMenuOpen = false;
+            bool debugMenuKeyWasPressed = false;
+
+            static void cursor_position_callback(GLFWwindow* window, double xpos, double ypos);
     };
 }

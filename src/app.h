@@ -14,6 +14,6 @@
 namespace Engine {
     class App {
         public:
-            void run(std::string filepath, int height, int width, std::string name);
+            void run(int height, int width, std::string name);
     };
 }

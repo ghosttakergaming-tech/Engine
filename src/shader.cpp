@@ -1,14 +1,12 @@
 #include "shader.h"
+#include "shaders/voxel.h"
 #include <GL/glew.h>
-#include <sstream>
-#include <fstream>
 #include <iostream>
 
 namespace Engine {
 
-Shader::Shader(std::string filepath)
+Shader::Shader()
 {
-    this->filepath = filepath;
 }
 
 Shader::~Shader()
@@ -18,35 +16,16 @@ Shader::~Shader()
     glDeleteShader(shaderProgram);
 }
 
-void Shader::ParseShaders()
-{
-    spdlog::info("Parsing shaders from file: {}", filepath);
-    std::ifstream source(filepath);
-    ShaderType shaderType = ShaderType::None;
-    std::string line;
-
-    while (getline(source, line)) {
-        if (line == "#VertexShader") shaderType = ShaderType::VertexShader;
-        if (line == "#FragShader") shaderType = ShaderType::FragmentShader;
-        if (line != "#VertexShader" && line != "#FragShader") {
-            if (shaderType == ShaderType::VertexShader) vertShaderCode += line += '\n';
-            else if (shaderType == ShaderType::FragmentShader) fragShaderCode += line += '\n';
-        }
-    }
-
-    source.close();
-}
-
 void Shader::CompileShaders()
 {
     const char* code;
     spdlog::info("Compiling shaders");
-    code = vertShaderCode.c_str();
+    code = Shaders::Vertex;
     vertexShader = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(vertexShader, 1, &code, NULL);
     glCompileShader(vertexShader);
 
-    code = fragShaderCode.c_str();
+    code = Shaders::Fragment;
     fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
     glShaderSource(fragmentShader, 1, &code, NULL);
     glCompileShader(fragmentShader);

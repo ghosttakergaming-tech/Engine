@@ -25,12 +25,11 @@ void Window::createWindow()
     spdlog::info("Window created successfully: address={}, height={}, width={}, name={}",
         static_cast<const void*>(window), height, width, name);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-    glfwSetCursorPosCallback(window, camera.mouse_callback);
+    glfwSetWindowUserPointer(window, this);
+    glfwSetCursorPosCallback(window, Window::cursor_position_callback);
     glfwSetFramebufferSizeCallback(window, Window::framebuffer_size_callback);
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
-    glCullFace(GL_BACK);
-    glFrontFace(GL_CCW);
 }
 
 void Window::setProperties()
@@ -42,22 +41,42 @@ void Window::setProperties()
 
 void Window::loop(Render render, VertexBuffer &vb, IndexBuffer &ib, Shader &shader, Chunks &chunks)
 {
+    if (!debugMenu.Initialize(window)) {
+        return;
+    }
+
     while (!glfwWindowShouldClose(window)) {
+        glfwPollEvents();
+        processInput(window);
+
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         render.draw(height, width, camera.getView(), vb, ib, shader, chunks);
+        debugMenu.Render(debugMenuOpen);
         glfwSwapBuffers(window);
-        glfwPollEvents();
-        processInput(window);
     }
+    debugMenu.Shutdown();
     glfwTerminate();
 }
 
 void Window::processInput(GLFWwindow *window)
 {
+    const bool debugMenuKeyPressed = glfwGetKey(window, GLFW_KEY_F1) == GLFW_PRESS;
+    if (debugMenuKeyPressed && !debugMenuKeyWasPressed) {
+        debugMenuOpen = !debugMenuOpen;
+        glfwSetInputMode(window, GLFW_CURSOR, debugMenuOpen ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_DISABLED);
+        Camera::firstMouse = true;
+    }
+    debugMenuKeyWasPressed = debugMenuKeyPressed;
+
     float currentFrame = glfwGetTime();
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
+
+    camera.setCameraFront(glm::normalize(Camera::direction));
+    if (debugMenuOpen) {
+        return;
+    }
 
     float cameraSpeed = 2.5f * deltaTime;
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
@@ -68,7 +87,14 @@ void Window::processInput(GLFWwindow *window)
         camera.setCameraPos(camera.getCameraPos() - (glm::normalize(glm::cross(camera.getCameraFront(), camera.getCameraUp())) * cameraSpeed));
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         camera.setCameraPos(camera.getCameraPos() + (glm::normalize(glm::cross(camera.getCameraFront(), camera.getCameraUp())) * cameraSpeed));
-    camera.setCameraFront(glm::normalize(Camera::direction));
+}
+
+void Window::cursor_position_callback(GLFWwindow* window, double xpos, double ypos)
+{
+    auto* instance = static_cast<Window*>(glfwGetWindowUserPointer(window));
+    if (instance != nullptr && !instance->debugMenuOpen) {
+        Camera::mouse_callback(window, xpos, ypos);
+    }
 }
 
 void Window::framebuffer_size_callback(GLFWwindow*, int width, int height)

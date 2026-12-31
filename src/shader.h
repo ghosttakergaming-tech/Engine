@@ -9,23 +9,11 @@
 
 namespace Engine {
 
-    enum class ShaderType {
-        None,
-        VertexShader,
-        FragmentShader
-    };
-    
-    struct ShaderCode {
-        std::string vertCode;
-        std::string fragCode;
-    };
-
     class Shader {
         public:
-            Shader(std::string filepath);
+            Shader();
             ~Shader();
 
-            void ParseShaders();
             void CompileShaders();
             void UseShaders();
             unsigned int getProgram();
@@ -34,14 +22,9 @@ namespace Engine {
             void setUniformVec3(std::string name, glm::vec3 value);
             void setUniformVec2(std::string name, glm::vec2 value);
         private:
-            std::string filepath;
-
             unsigned int vertexShader;
             unsigned int fragmentShader;
             unsigned int shaderProgram;
-            
-            std::string vertShaderCode;
-            std::string fragShaderCode;
 
             void TestShaders(unsigned int shader);
     };

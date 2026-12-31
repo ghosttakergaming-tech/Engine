@@ -1,5 +1,8 @@
-#VertexShader
-#version 330 core
+#pragma once
+
+namespace Engine::Shaders {
+
+inline constexpr char Vertex[] = R"glsl(#version 330 core
 
 uniform mat4 model;
 uniform mat4 view;
@@ -18,9 +21,9 @@ gl_Position = ((proj * view * model) * vec4(aPos + aOffset, 1.0));
 ourColor = aColor;
 TexCoord = aTexCoord;
 }
+)glsl";
 
-#FragShader
-#version 330 core
+inline constexpr char Fragment[] = R"glsl(#version 330 core
 out vec4 FragColor;
 in vec3 ourColor;
 in vec2 TexCoord;
@@ -30,4 +33,7 @@ uniform sampler2D ourTexture;
 void main()
 {
 FragColor = texture(ourTexture, TexCoord);
+}
+)glsl";
+
 }

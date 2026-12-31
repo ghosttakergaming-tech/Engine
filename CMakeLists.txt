@@ -27,6 +27,13 @@ set(ENGINE_SOURCES
     src/chunks.cpp
     src/texture.cpp
     src/physics.cpp
+    src/debug_menu.cpp
+    src/include/imgui/imgui.cpp
+    src/include/imgui/imgui_draw.cpp
+    src/include/imgui/imgui_tables.cpp
+    src/include/imgui/imgui_widgets.cpp
+    src/include/imgui/backends/imgui_impl_glfw.cpp
+    src/include/imgui/backends/imgui_impl_opengl3.cpp
 )
 
 add_library(EngineCore STATIC ${ENGINE_SOURCES})
@@ -40,6 +47,7 @@ target_include_directories(EngineCore
         $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/glm>
         $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/spdlog/include>
         $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/stb>
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/include/imgui>
 )
 
 target_link_libraries(EngineCore
@@ -50,8 +58,6 @@ target_link_libraries(EngineCore
 )
 
 add_executable(Engine src/main.cpp src/app.cpp)
-
-target_compile_definitions(Engine PRIVATE SHADER_FILE="${CMAKE_SOURCE_DIR}/src/shaders/voxel.shader")
 
 target_link_libraries(Engine
     PRIVATE
